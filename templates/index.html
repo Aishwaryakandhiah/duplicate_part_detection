@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bolt Duplicate Checker</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                        url("https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #00c6ff;
+            background: linear-gradient(to right, #0072ff, #00c6ff);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background: rgba(0, 255, 0, 0.2);
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">🔩</div>
+    <h2>Bolt Duplicate Detection System</h2>
+
+    <form method="POST">
+
+        <input type="number" step="0.01" name="length" placeholder="Length (mm)" required>
+
+        <input type="number" step="0.01" name="diameter" placeholder="Diameter (mm)" required>
+
+        <select name="material">
+            <option>Steel</option>
+            <option>Aluminum</option>
+            <option>Brass</option>
+        </select>
+
+        <input type="number" step="0.01" name="weight" placeholder="Weight (g)" required>
+
+        <input type="number" step="0.01" name="tolerance" placeholder="Tolerance (mm)" required>
+
+        <select name="process">
+            <option>Forging</option>
+            <option>Casting</option>
+            <option>Machining</option>
+        </select>
+
+        <button type="submit">🔍 Check Duplicate</button>
+
+    </form>
+
+    {% if result %}
+        <div class="result">
+            {{ result }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
